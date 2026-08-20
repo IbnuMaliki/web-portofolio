@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ibnu Maliki — Portofolio mahasiswa Teknologi Informasi." />
+  <title>Ibnu Maliki — Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root{
+      --bg:#080a0f;
+      --bg-2:#0d1017;
+      --surface:rgba(18,22,31,.72);
+      --surface-solid:#11151e;
+      --line:rgba(255,255,255,.09);
+      --line-strong:rgba(255,255,255,.16);
+      --text:#f2f5f8;
+      --muted:#8993a3;
+      --accent:#8ea7ff;
+      --accent-2:#b9a6ff;
+      --glow:rgba(142,167,255,.18);
+      --max:1240px;
+      --radius:24px;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{
+      background:
+        radial-gradient(circle at 80% 8%, rgba(142,167,255,.09), transparent 28rem),
+        radial-gradient(circle at 12% 42%, rgba(185,166,255,.05), transparent 24rem),
+        var(--bg);
+      color:var(--text);
+      font-family:"DM Sans",system-ui,sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+      background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+      background-size:72px 72px;
+      mask-image:linear-gradient(to bottom,black,transparent 90%);
+    }
+    ::selection{background:var(--accent);color:#080a0f}
+    ::-webkit-scrollbar{width:8px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:#2b3240;border-radius:99px}
+    ::-webkit-scrollbar-thumb:hover{background:#46516a}
+
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;color:inherit}
+    img{max-width:100%;display:block}
+
+    .noise{
+      position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.025;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+
+    .loader{
+      position:fixed;inset:0;background:var(--bg);z-index:9999;
+      display:grid;place-items:center;transition:opacity .7s var(--ease),visibility .7s;
+    }
+    .loader.done{opacity:0;visibility:hidden}
+    .loader-inner{width:min(320px,80vw)}
+    .loader-top{display:flex;justify-content:space-between;margin-bottom:14px;font:600 12px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .loader-line{height:1px;background:var(--line);overflow:hidden}
+    .loader-line span{display:block;height:100%;width:0;background:var(--text);animation:load 1.35s var(--ease) forwards}
+    @keyframes load{to{width:100%}}
+
+    .cursor,.cursor-dot{
+      position:fixed;pointer-events:none;z-index:10000;display:block;
+      transform:translate(-50%,-50%);
+    }
+    .cursor{
+      width:34px;height:34px;border:1px solid rgba(255,255,255,.4);
+      border-radius:50%;transition:width .25s var(--ease),height .25s var(--ease),border-color .25s;
+      mix-blend-mode:difference;
+    }
+    .cursor.active{width:62px;height:62px;border-color:#fff}
+    .cursor-dot{width:4px;height:4px;border-radius:50%;background:#fff;mix-blend-mode:difference}
+
+    .container{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    section{position:relative;padding:150px 0}
+    .eyebrow{
+      display:flex;align-items:center;gap:12px;
+      color:var(--muted);font:600 11px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;
+      margin-bottom:24px
+    }
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--accent)}
+    .section-title{
+      font:500 clamp(42px,6vw,82px)/.96 "Space Grotesk";
+      letter-spacing:-.055em;max-width:850px
+    }
+    .section-title em{font-style:normal;color:var(--muted)}
+
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      height:78px;display:flex;align-items:center;
+      background:rgba(8,10,15,.62);backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.05)
+    }
+    nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{font:700 16px "Space Grotesk";letter-spacing:-.03em}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:28px;align-items:center}
+    .nav-links a{font-size:13px;color:var(--muted);position:relative;padding:7px 0;transition:color .3s}
+    .nav-links a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--text);transition:width .35s var(--ease)}
+    .nav-links a:hover{color:var(--text)}
+    .nav-links a:hover:after{width:100%}
+    .nav-cta{border:1px solid var(--line-strong);padding:10px 16px!important;border-radius:99px;color:var(--text)!important;transition:background .3s,transform .3s var(--ease)}
+    .nav-cta:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+    .menu{display:none;border:0;background:none;cursor:pointer}
+
+    .hero{min-height:100svh;padding-top:150px;display:flex;align-items:center}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:end}
+    .hero-copy{padding-bottom:18px}
+    .hero-kicker{color:var(--accent);font:600 12px "Space Grotesk";letter-spacing:.15em;text-transform:uppercase;margin-bottom:24px}
+    h1{
+      font:500 clamp(64px,10.3vw,154px)/.84 "Space Grotesk";
+      letter-spacing:-.075em;max-width:1050px
+    }
+    h1 .muted{color:#5d6675}
+    .hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-top:42px}
+    .hero-description{max-width:460px;color:var(--muted);font-size:16px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:12px;
+      min-height:48px;padding:0 19px;border-radius:999px;border:1px solid var(--line-strong);
+      background:rgba(255,255,255,.035);font-size:13px;font-weight:600;
+      transition:transform .35s var(--ease),background .35s,border-color .35s,box-shadow .35s
+    }
+    .btn:hover{transform:translateY(-4px);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.26);box-shadow:0 12px 35px rgba(0,0,0,.2)}
+    .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+    .btn.primary:hover{box-shadow:0 12px 40px var(--glow)}
+    .arrow{transition:transform .35s var(--ease)}
+    .btn:hover .arrow{transform:translate(3px,-3px)}
+
+    .portrait-wrap{position:relative;justify-self:end;width:min(390px,100%);aspect-ratio:4/5}
+    .portrait{
+      width:100%;height:100%;object-fit:cover;border-radius:var(--radius);
+      background:linear-gradient(145deg,#202633,#0d1016);
+      filter:saturate(.72) contrast(1.05);
+      border:1px solid var(--line-strong)
+    }
+    .portrait-overlay{
+      position:absolute;inset:0;border-radius:var(--radius);
+      background:linear-gradient(to bottom,transparent 45%,rgba(0,0,0,.65));
+      pointer-events:none
+    }
+    .portrait-label{
+      position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;
+      font:600 10px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:#dbe1e9
+    }
+    .orb{
+      position:absolute;width:130px;height:130px;border-radius:50%;right:-55px;top:-50px;
+      background:radial-gradient(circle at 35% 35%,rgba(185,166,255,.5),rgba(142,167,255,.04) 55%,transparent 70%);
+      filter:blur(4px);animation:float 7s ease-in-out infinite
+    }
+    @keyframes float{50%{transform:translate3d(-10px,18px,0)}}
+
+    .marquee{
+      overflow:hidden;border-block:1px solid var(--line);padding:16px 0;color:#626c7d;
+      font:600 11px "Space Grotesk";letter-spacing:.15em;text-transform:uppercase
+    }
+    .marquee-track{display:flex;width:max-content;animation:marquee 24s linear infinite}
+    .marquee span{padding:0 28px}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+
+    .about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:100px}
+    .about-copy{font-size:clamp(20px,2.4vw,31px);line-height:1.28;letter-spacing:-.025em}
+    .about-copy strong{color:var(--text);font-weight:500}
+    .about-copy span{color:var(--muted)}
+    .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);margin-top:54px;border:1px solid var(--line)}
+    .fact{background:var(--bg);padding:24px}
+    .fact b{display:block;font:500 27px "Space Grotesk";margin-bottom:4px}
+    .fact small{color:var(--muted);font-size:11px}
+
+    .skills-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:70px}
+    .skills-note{max-width:300px;color:var(--muted);font-size:13px}
+    .skill-list{display:grid;gap:12px}
+    .skill-cols{display:grid;grid-template-columns:1fr;gap:40px}
+    @media(min-width:760px){ .skill-cols{grid-template-columns:1fr 1fr;} }
+    .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
+    .pill{
+      font:600 13px "Space Grotesk";padding:9px 20px;border-radius:99px;
+      border:1px solid var(--line);color:var(--muted);
+      transition:border-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+    }
+    .pill:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
+    .skill-group-title{font:600 12px "Space Grotesk";letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+    .skill{
+      display:grid;grid-template-columns:180px 1fr 45px;gap:25px;align-items:center;
+      padding:19px 0;border-bottom:1px solid var(--line)
+    }
+    .skill-name{font:500 16px "Space Grotesk"}
+    .skill-bar{height:3px;background:#202632;overflow:hidden}
+    .skill-bar span{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:left;animation:grow 1.4s var(--ease) both}
+    @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .skill-value{text-align:right;color:var(--muted);font:600 11px "Space Grotesk"}
+
+    .timeline{margin-top:72px;border-top:1px solid var(--line)}
+    .timeline-item{display:grid;grid-template-columns:170px 1fr auto;gap:40px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding .35s var(--ease)}
+    .timeline-item:hover{padding-inline:12px;background:rgba(255,255,255,.018)}
+    .timeline-year{color:var(--muted);font:600 11px "Space Grotesk;";letter-spacing:.12em}
+    .timeline-main h3{font:500 22px "Space Grotesk";margin-bottom:5px}
+    .timeline-main p{color:var(--muted);font-size:13px}
+    .timeline-desc{color:var(--muted);font-size:13.5px;line-height:1.6;margin-top:10px;max-width:52ch}
+    .timeline-type{font-size:11px;color:#697386}
+
+    .projects-header{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:62px}
+    .projects-header p{max-width:310px;color:var(--muted);font-size:13px}
+    .projects{display:grid;gap:18px}
+    .project{
+      position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:480px;
+      border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);
+      cursor:pointer;transition:transform .55s var(--ease),border-color .4s,box-shadow .5s
+    }
+    .project:hover{transform:translateY(-7px);border-color:var(--line-strong);box-shadow:0 30px 80px rgba(0,0,0,.28)}
+    .project:nth-child(even){direction:rtl}.project:nth-child(even)>*{direction:ltr}
+    .project-visual{position:relative;overflow:hidden;background:linear-gradient(135deg,#151b28,#0b0e14)}
+    .project-visual:before{
+      content:"";position:absolute;inset:12%;border:1px solid rgba(255,255,255,.1);border-radius:18px;
+      background:
+        linear-gradient(135deg,rgba(142,167,255,.13),transparent 45%),
+        radial-gradient(circle at 70% 30%,rgba(185,166,255,.14),transparent 28%);
+      transform:rotate(-5deg);transition:transform .7s var(--ease),scale .7s var(--ease)
+    }
+    .project:hover .project-visual:before{transform:rotate(-2deg) scale(1.07)}
+    .project-number{position:absolute;left:24px;top:22px;color:#657083;font:600 11px "Space Grotesk";letter-spacing:.12em;z-index:3}
+    .visual-lines{position:absolute;left:24%;right:16%;top:30%;display:grid;gap:10px;opacity:.45}
+    .visual-lines i{height:6px;background:#8c98aa;border-radius:99px}.visual-lines i:nth-child(2){width:72%}.visual-lines i:nth-child(3){width:88%}.visual-lines i:nth-child(4){width:48%}
+    .project-shot{
+      position:absolute;inset:0;width:100%;height:100%;z-index:2;
+      object-fit:cover;object-position:top center;
+      transform:scale(1);transition:transform .6s var(--ease)
+    }
+    .project:hover .project-shot{transform:scale(1.045)}
+    .project-content{padding:45px;display:flex;flex-direction:column;justify-content:space-between}
+    .project-tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font:600 10px "Space Grotesk";color:#9ba5b6;border:1px solid var(--line);border-radius:999px;padding:7px 10px}
+    .project h3{font:500 clamp(32px,4vw,56px)/.98 "Space Grotesk";letter-spacing:-.05em;margin:35px 0 15px}
+    .project-description{color:var(--muted);max-width:420px;font-size:14px}
+    .project-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;margin-top:30px}
+    .project-link{font-size:12px;font-weight:600}
+    .project-link span{display:inline-block;margin-left:8px;transition:transform .35s var(--ease)}
+    .project:hover .project-link span{transform:translate(4px,-4px)}
+
+    .credentials{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .credential{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:rgba(255,255,255,.02);transition:transform .4s var(--ease),background .3s}
+    .credential:hover{transform:translateY(-5px);background:rgba(255,255,255,.045)}
+    .credential-icon{font:500 25px "Space Grotesk";color:var(--accent);margin-bottom:40px}
+    .credential-thumb{
+      position:relative; width:100%; aspect-ratio:1.4/1; border-radius:14px; overflow:hidden;
+      background:linear-gradient(135deg,#151b28,#0b0e14); border:1px solid var(--line);
+      margin-bottom:22px; cursor:pointer;
+    }
+    .credential-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+    .credential-thumb:hover img{transform:scale(1.05)}
+    .credential-thumb .thumb-fallback{
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      flex-direction:column; gap:8px; color:#697487; font:500 12px "Space Grotesk";
+      text-align:center; padding:16px;
+    }
+    .credential-thumb .thumb-fallback span{font-size:28px}
+    .credential-thumb.no-img{cursor:default}
+
+    #certLightbox{
+      position:fixed; inset:0; z-index:6000; display:grid; place-items:center; padding:32px;
+      background:rgba(3,4,7,.92); backdrop-filter:blur(10px);
+      opacity:0; visibility:hidden; transition:opacity .4s, visibility .4s;
+    }
+    #certLightbox.open{opacity:1; visibility:visible}
+    #certLightbox img{
+      max-width:min(880px,100%); max-height:86vh; border-radius:12px;
+      box-shadow:0 40px 120px rgba(0,0,0,.6);
+      transform:scale(.96); transition:transform .45s var(--ease);
+    }
+    #certLightbox.open img{transform:scale(1)}
+    #certLightbox .close{position:absolute; top:28px; right:28px}
+    .credential h3{font:500 21px "Space Grotesk";margin-bottom:7px}
+    .credential p{color:var(--muted);font-size:12px}
+
+    .contact{
+      padding-bottom:90px
+    }
+    .contact-box{
+      position:relative;overflow:hidden;border:1px solid var(--line-strong);border-radius:32px;
+      padding:clamp(40px,7vw,90px);background:
+      radial-gradient(circle at 80% 20%,rgba(142,167,255,.14),transparent 28rem),
+      rgba(255,255,255,.025)
+    }
+    .contact-box:after{
+      content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-130px;bottom:-200px;
+      border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 45px rgba(255,255,255,.015),0 0 0 90px rgba(255,255,255,.01)
+    }
+    .contact h2{font:500 clamp(52px,8vw,110px)/.88 "Space Grotesk";letter-spacing:-.07em;max-width:850px;margin-bottom:40px}
+    .contact h2 span{color:#626d7e}
+    .contact-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .contact-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:55px;color:var(--muted);font-size:12px}
+    .contact-meta a{transition:color .3s}.contact-meta a:hover{color:var(--text)}
+    footer{padding:28px 0 45px;color:#5f6877;font-size:11px}
+    footer .container{display:flex;justify-content:space-between;gap:20px}
+
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+    .reveal.visible{opacity:1;transform:none}
+    .delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}
+
+    .modal{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:24px;background:rgba(3,4,7,.78);backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+    .modal.open{opacity:1;visibility:visible}
+    .modal-card{
+      width:min(900px,100%);max-height:88vh;overflow:auto;border:1px solid var(--line-strong);border-radius:28px;
+      background:#10141c;transform:translateY(35px) scale(.97);transition:transform .55s var(--ease);box-shadow:0 40px 120px rgba(0,0,0,.5)
+    }
+    .modal.open .modal-card{transform:none}
+    .modal-top{height:240px;padding:30px;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(135deg,#171e2d,#0c1017);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+    .modal-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;cursor:zoom-in;transition:opacity .3s}
+    .modal-shot:hover{opacity:.88}
+    .modal-top .modal-num,.modal-top .close{position:relative;z-index:2}
+    .modal-top:has(.modal-shot[src]:not([src=""])) .modal-num{background:rgba(0,0,0,.55);padding:5px 10px;border-radius:6px}
+    .modal-num{font:600 11px "Space Grotesk";color:#697487;letter-spacing:.12em}
+    .close{width:42px;height:42px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:50%;cursor:pointer;transition:transform .35s var(--ease),background .3s}
+    .close:hover{transform:rotate(90deg);background:rgba(255,255,255,.1)}
+    .modal-body{padding:42px}
+    .modal-body h2{font:500 clamp(40px,6vw,72px)/.95 "Space Grotesk";letter-spacing:-.06em;margin-bottom:35px}
+    .case-list{border-top:1px solid var(--line)}
+    .case-row{display:grid;grid-template-columns:160px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+    .case-row .case-label{color:var(--accent);font:600 11px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase}
+    .case-row .case-value{color:var(--muted);font-size:14.5px;line-height:1.6}
+    .case-stack{display:flex;flex-wrap:wrap;gap:8px}
+    .case-stack span{font:600 12px "Space Grotesk";color:var(--text);border:1px solid var(--line);border-radius:99px;padding:5px 14px}
+    .modal-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+    @media(max-width:600px){ .case-row{grid-template-columns:1fr;gap:8px} }
+    .modal-note{margin-top:25px;color:#626d7d;font-size:11px}
+
+    @media(max-width:900px){
+      section{padding:110px 0}
+      .hero-grid{grid-template-columns:1fr;gap:55px}
+      .portrait-wrap{justify-self:start;width:min(330px,75vw)}
+      .hero-bottom{align-items:start;flex-direction:column}
+      .about-grid{grid-template-columns:1fr;gap:55px}
+      .skills-head,.projects-header{align-items:start;flex-direction:column}
+      .project{grid-template-columns:1fr;min-height:auto}
+      .project:nth-child(even){direction:ltr}
+      .project-visual{min-height:330px}
+      .credentials{grid-template-columns:1fr}
+    }
+
+    @media(max-width:650px){
+      .container{width:min(var(--max),calc(100% - 30px))}
+      header{height:68px}
+      .nav-links{display:none;position:absolute;top:68px;left:15px;right:15px;padding:15px;border:1px solid var(--line);border-radius:18px;background:rgba(12,15,21,.96);flex-direction:column;align-items:stretch}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:11px}
+      .nav-cta{text-align:center}
+      .menu{display:block;width:42px;height:42px;border:1px solid var(--line);border-radius:50%}
+      .hero{padding-top:115px}
+      h1{font-size:clamp(60px,18vw,100px)}
+      .hero-description{font-size:14px}
+      .facts{grid-template-columns:1fr}
+      .skill{grid-template-columns:105px 1fr 35px;gap:12px}
+      .timeline-item{grid-template-columns:1fr;gap:7px}
+      .timeline-type{display:none}
+      .project-content{padding:28px}
+      .project-visual{min-height:260px}
+      .case-row{grid-template-columns:1fr;gap:8px}
+      .modal-body{padding:28px}
+      .modal-top{height:180px}
+      .contact-box{border-radius:24px}
+      footer .container{flex-direction:column}
+      .cursor,.cursor-dot{display:none}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+      .reveal{opacity:1;transform:none}
+      .loader{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-top"><span>Ibnu Maliki</span><span id="loadPct">00%</span></div>
+      <div class="loader-line"><span></span></div>
+    </div>
+  </div>
+
+  <div class="cursor"></div>
+  <div class="cursor-dot"></div>
+
+  <header>
+    <nav class="container">
+      <a href="#top" class="brand magnetic">Ibnu Maliki<span>.</span></a>
+      <button class="menu" aria-label="Buka menu">☰</button>
+      <div class="nav-links">
+        <a href="#about">Tentang</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#education">Pendidikan</a>
+        <a href="#projects">Project</a>
+        <a href="#contact" class="nav-cta">Kontak ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker reveal">AVAILABLE FOR INTERNSHIP · 2026</div>
+          <h1 class="reveal delay-1">Siap melangkah ke <span class="muted">dunia kerja.</span></h1>
+          <div class="hero-bottom reveal delay-2">
+            <p class="hero-description">Saya Ibnu Maliki, mahasiswa Teknologi Informasi semester 7 yang ingin membawa pengalaman belajar di perkuliahan ke lingkungan kerja nyata. Saya memiliki ketertarikan pada pengembangan web dan jaringan, serta ingin terus belajar melalui pengalaman, kolaborasi, dan tantangan yang ada di dunia kerja.</p>
+            <div class="hero-actions">
+              <a class="btn primary magnetic" href="#projects">Lihat project <span class="arrow">↗</span></a>
+              <a class="btn magnetic" href="dokumen/cv_ibnu" target="_blank" rel="noreferrer">Download CV ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="portrait-wrap reveal delay-3" data-parallax>
+          <img class="portrait" src="img/profil.jpeg" alt="Foto Ibnu Maliki" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#202633,#0d1016)'">
+          <div class="portrait-overlay"></div>
+          <div class="portrait-label"><span>Ibnu Maliki</span><span>2026</span></div>
+          <div class="orb"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>OPEN FOR INTERNSHIP · WEB DEVELOPMENT · NETWORKING</span>
+        <span>OPEN FOR INTERNSHIP · WEB DEVELOPMENT · NETWORKING</span>
+        <span>OPEN FOR INTERNSHIP · WEB DEVELOPMENT · NETWORKING</span>
+        <span>OPEN FOR INTERNSHIP · WEB DEVELOPMENT · NETWORKING</span>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="eyebrow reveal">01 / Tentang</div>
+        <div class="about-grid">
+          <h2 class="section-title reveal">Belajar melalui <em>pengalaman.</em></h2>
+          <div class="reveal delay-1">
+            <p class="about-copy"><strong>Saya Ibnu Maliki, </strong> adalah mahasiswa <span>Teknologi Informasi semester 7</span> yang memiliki ketertarikan pada Web Development, Networking, dan pengembangan sistem. Selama perkuliahan, saya mempelajari berbagai teknologi melalui proyek dan tugas, mulai dari membangun aplikasi web hingga mengolah data. Saat ini, saya ingin membawa pengalaman tersebut ke lingkungan kerja nyata untuk belajar, berkontribusi, dan memahami bagaimana sebuah tim bekerja secara profesional.</p>
+            <div class="facts">
+              <div class="fact"><b>3.76</b><small>IPK / GPA</small></div>
+              <div class="fact"><b>2</b><small>PROJECT SELESAI</small></div>
+              <div class="fact"><b>3</b><small>SERTIFIKASI</small></div>
+              <div class="fact"><b>2026</b><small>TARGET MAGANG</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="eyebrow reveal">02 / Keahlian</div>
+        <div class="skills-head">
+          <h2 class="section-title reveal">Teknologi yang saya <em>gunakan.</em></h2>
+        </div>
+        <div class="skill-cols reveal delay-2">
+          <div>
+            <div class="skill-group-title">Development</div>
+            <div class="skill-list">
+              <div class="skill"><div class="skill-name">HTML / CSS</div><div class="skill-bar"><span style="--w:90%"></span></div><div class="skill-value">90</div></div>
+              <div class="skill"><div class="skill-name">JavaScript</div><div class="skill-bar"><span style="--w:82%"></span></div><div class="skill-value">82</div></div>
+              <div class="skill"><div class="skill-name">PHP</div><div class="skill-bar"><span style="--w:72%"></span></div><div class="skill-value">72</div></div>
+              <div class="skill"><div class="skill-name">Laravel</div><div class="skill-bar"><span style="--w:45%"></span></div><div class="skill-value">45</div></div>
+              <div class="skill"><div class="skill-name">Python / Flask</div><div class="skill-bar"><span style="--w:70%"></span></div><div class="skill-value">70</div></div>
+              <div class="skill"><div class="skill-name">Database / SQL</div><div class="skill-bar"><span style="--w:78%"></span></div><div class="skill-value">78</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-title">Networking</div>
+            <div class="skill-list">
+              <div class="skill"><div class="skill-name">Cisco IOS &amp; CLI</div><div class="skill-bar"><span style="--w:85%"></span></div><div class="skill-value">85</div></div>
+              <div class="skill"><div class="skill-name">VLAN &amp; Switching</div><div class="skill-bar"><span style="--w:85%"></span></div><div class="skill-value">85</div></div>
+              <div class="skill"><div class="skill-name">Subnetting / VLSM</div><div class="skill-bar"><span style="--w:85%"></span></div><div class="skill-value">85</div></div>
+              <div class="skill"><div class="skill-name">Routing OSPF</div><div class="skill-bar"><span style="--w:80%"></span></div><div class="skill-value">80</div></div>
+              <div class="skill"><div class="skill-name">Routing BGP</div><div class="skill-bar"><span style="--w:75%"></span></div><div class="skill-value">75</div></div>
+              <div class="skill"><div class="skill-name">ACL &amp; Keamanan Jaringan</div><div class="skill-bar"><span style="--w:80%"></span></div><div class="skill-value">80</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pill-row reveal delay-3">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">PHP</span>
+          <span class="pill">Laravel</span>
+          <span class="pill">Python</span>
+          <span class="pill">Flask</span>
+          <span class="pill">MySQL</span>
+          <span class="pill">Flutter / Dart</span>
+          <span class="pill">Figma</span>
+          <span class="pill">Cisco / Networking</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="eyebrow reveal">03 / Pendidikan</div>
+        <h2 class="section-title reveal">Perjalanan <em>akademik.</em></h2>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2023 — Sekarang</div>
+            <div class="timeline-main">
+              <h3>S1 TEKNOLOGI INFORMASI</h3>
+              <p>UNIVERSITAS BINA SARANA INFORMATIKA · JAKARTA BARAT</p>
+              <p class="timeline-desc">Fokus pada pengembangan perangkat lunak, jaringan komputer, basis data, analisis data, dan teknologi informasi.</p>
+            </div>
+            <div class="timeline-type">UNDERGRADUATE</div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2020 — 2023</div>
+            <div class="timeline-main">
+              <h3>IPA</h3>
+              <p>SMAN 78 JAKARTA · JAKARTA BARAT</p>
+              <p class="timeline-desc">Menyelesaikan pendidikan menengah atas pada peminatan Ilmu Pengetahuan Alam, sebagai dasar sebelum melanjutkan studi di bidang Teknologi Informasi.</p>
+            </div>
+            <div class="timeline-type">EDUCATION</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="eyebrow reveal">04 / Selected Work</div>
+        <div class="projects-header">
+          <h2 class="section-title reveal">Project yang <em>saya bangun.</em></h2>
+          <p class="reveal delay-1">Klik project untuk melihat masalah, proses, dan hasil.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project reveal" data-project="0" tabindex="0" role="button" aria-label="Buka case study Web Supplier Sayur">
+            <div class="project-visual"><span class="project-number">01 / 03</span><div class="visual-lines"><i></i><i></i><i></i><i></i></div><img class="project-shot" src="img/projek/web supplier sayur.webp" alt="Screenshot Web Supplier Sayur" onerror="this.style.display='none'"></div>
+            <div class="project-content">
+              <div class="project-tags"><span class="tag">WEB APP</span><span class="tag">FULL STACK</span></div>
+              <div><h3>Web Supplier Sayur</h3><p class="project-description">Sistem pemesanan sayur online dengan notifikasi real-time dan pembayaran digital, dibangun dari nol dan dipakai langsung oleh pengguna.</p></div>
+              <div class="project-footer"><span class="project-link">Buka case study <span>↗</span></span><span class="tag">2026</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-project="1" tabindex="0" role="button" aria-label="Buka case study Rancangan Jaringan Kantor Pusat & Cabang">
+            <div class="project-visual"><span class="project-number">02 / 03</span><div class="visual-lines"><i></i><i></i><i></i><i></i></div><img class="project-shot" src="img/projek/project_jaringan.png" alt="Screenshot Topologi Jaringan Kantor Pusat & Cabang" onerror="this.style.display='none'"></div>
+            <div class="project-content">
+              <div class="project-tags"><span class="tag">NETWORKING</span><span class="tag">CISCO</span></div>
+              <div><h3>Rancangan Jaringan Kantor Pusat &amp; Cabang</h3><p class="project-description">Merancang dan mengimplementasikan jaringan 2 lokasi dengan VLAN, routing OSPF & BGP, serta ACL — sebagai bagian dari uji kompetensi Network Administrator Madya.</p></div>
+              <div class="project-footer"><span class="project-link">Buka case study <span>↗</span></span><span class="tag">2026</span></div>
+            </div>
+          </article>
+
+          <article class="project reveal" data-project="2" tabindex="0" role="button" aria-label="Buka case study CipherX">
+            <div class="project-visual"><span class="project-number">03 / 03</span><div class="visual-lines"><i></i><i></i><i></i><i></i></div><img class="project-shot" src="img/projek/web kriptografi.webp" alt="Screenshot CipherX" onerror="this.style.display='none'"></div>
+            <div class="project-content">
+              <div class="project-tags"><span class="tag">PYTHON</span><span class="tag">EDUKASI</span></div>
+              <div><h3>CipherX — Cryptography Learning Suite</h3><p class="project-description">Platform belajar & simulasi kriptografi klasik dengan penjelasan konsep, cara kerja, dan simulasi interaktif via REST API Flask.</p></div>
+              <div class="project-footer"><span class="project-link">Buka case study <span>↗</span></span><span class="tag">2025</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="container">
+        <div class="eyebrow reveal">05 / Credentials</div>
+        <div class="credentials">
+          <article class="credential reveal">
+            <div class="credential-thumb" data-cert="0">
+              <img src="cert-jaringan.jpg" alt="Sertifikat Network Administrator Madya" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; this.parentElement.classList.add('no-img')">
+              <div class="thumb-fallback" style="display:none"><span>↗</span>Sertifikat fisik menyusul</div>
+            </div>
+            <h3>Network Administrator Madya</h3>
+            <p>BNSP / LSP · 2026 · Skema SKM-2019-61100-02</p>
+          </article>
+          <article class="credential reveal delay-1">
+            <div class="credential-thumb" data-cert="1">
+              <img src="img/sertifikat/sertifikat-python.jpg" alt="Sertifikat PCAP Programming Essentials in Python" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; this.parentElement.classList.add('no-img')">
+              <div class="thumb-fallback" style="display:none"><span>↗</span>Gambar belum diupload</div>
+            </div>
+            <h3>PCAP — Programming Essentials in Python</h3>
+            <p>Cisco NetAcad · 2024</p>
+          </article>
+          <article class="credential reveal delay-1">
+            <div class="credential-thumb" data-cert="2">
+              <img src="img/sertifikat/sertifikat-basis-data.jpg" alt="Sertifikat Basis Data PT Zahir" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; this.parentElement.classList.add('no-img')">
+              <div class="thumb-fallback" style="display:none"><span>↗</span>Gambar belum diupload</div>
+            </div>
+            <h3>Uji kompetensiasis Data</h3>
+            <p>PT Zahir Internasional · 2025</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="eyebrow">06 / Contact</div>
+          <h2>I'm ready <span>for the next step.</span></h2>
+          <div class="contact-actions">
+            <a class="btn primary magnetic" href="ibnu.maliki1705@gmail.com">Hubungi saya <span class="arrow">↗</span></a>
+            <a class="btn magnetic" href="https://wa.me/6285693425103" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+            <a class="btn magnetic" href="https://instagram.com/ibnumk_" target="_blank" rel="noreferrer">Instagram ↗</a>
+            <a class="btn magnetic" href="https://github.com/IbnuMaliki" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+          <div class="contact-meta">
+            <span>ibnu.maliki1705@gmail.com</span><span>JAKARTA, INDONESIA</span><span>Available for internship · 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><span>© 2026 Ibnu Maliki. All rights reserved.</span><span>Designed & built with intention.</span></div>
+  </footer>
+
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <img class="modal-shot" id="modalShot" alt="" onerror="this.removeAttribute('src')" onclick="if(this.getAttribute('src')) openCertLightbox(this.src, this.alt)">
+        <span class="modal-num" id="modalNum">01 / CASE STUDY</span><button class="close" aria-label="Tutup case study">×</button>
+      </div>
+      <div class="modal-body">
+        <h2 id="modalTitle">[PROJECT]</h2>
+        <div class="case-list">
+          <div class="case-row"><span class="case-label">Problem</span><p class="case-value" id="modalProblem">[MASALAH YANG DISELESAIKAN.]</p></div>
+          <div class="case-row"><span class="case-label">Process</span><p class="case-value" id="modalProcess">[RISET → IDEASI → DESAIN → DEVELOPMENT.]</p></div>
+          <div class="case-row"><span class="case-label">Solution</span><p class="case-value" id="modalSolution">[SOLUSI YANG DIBUAT.]</p></div>
+          <div class="case-row"><span class="case-label">Result</span><p class="case-value" id="modalResult">[HASIL / IMPACT YANG DAPAT DIUKUR.]</p></div>
+          <div class="case-row"><span class="case-label">Stack</span><div class="case-value case-stack" id="modalStack"></div></div>
+        </div>
+        <p class="modal-note" id="modalNote">[Tambahkan link live demo, repository, screenshots, atau metrik hasil di area ini.]</p>
+        <div class="modal-actions">
+          <a class="btn primary magnetic" id="modalDemo" href="#" target="_blank" rel="noreferrer">Live Demo <span class="arrow">↗</span></a>
+          <a class="btn magnetic" id="modalGithub" href="#" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="certLightbox" aria-hidden="true">
+    <button class="close" id="certClose" aria-label="Tutup sertifikat">×</button>
+    <img id="certLightboxImg" alt="Sertifikat">
+  </div>
+
+  <script>
+    const $ = (s, p=document) => p.querySelector(s);
+    const $$ = (s, p=document) => [...p.querySelectorAll(s)];
+
+    // Loading screen
+    let pct = 0;
+    const pctEl = $('#loadPct');
+    const loaderTimer = setInterval(() => {
+      pct += Math.floor(Math.random() * 15) + 7;
+      if (pct >= 100) { pct = 100; clearInterval(loaderTimer); }
+      pctEl.textContent = String(pct).padStart(2,'0') + '%';
+    }, 120);
+
+    window.addEventListener('load', () => {
+      setTimeout(() => $('.loader').classList.add('done'), 1450);
+    });
+
+    // Mobile menu
+    $('.menu').addEventListener('click', () => $('.nav-links').classList.toggle('open'));
+    $$('.nav-links a').forEach(a => a.addEventListener('click', () => $('.nav-links').classList.remove('open')));
+
+    // Reveal on scroll
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+    $$('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Custom cursor
+    const cursor = $('.cursor'), dot = $('.cursor-dot');
+    let mx=0,my=0,cx=0,cy=0;
+    window.addEventListener('pointermove', e => { mx=e.clientX; my=e.clientY; });
+    function cursorLoop(){
+      cx += (mx-cx)*.18; cy += (my-cy)*.18;
+      cursor.style.left=cx+'px'; cursor.style.top=cy+'px';
+      dot.style.left=mx+'px'; dot.style.top=my+'px';
+      requestAnimationFrame(cursorLoop);
+    }
+    cursorLoop();
+    $$('a,button,.project,.credential').forEach(el=>{
+      el.addEventListener('mouseenter',()=>cursor.classList.add('active'));
+      el.addEventListener('mouseleave',()=>cursor.classList.remove('active'));
+    });
+
+    // Subtle parallax, only one element
+    const portrait = $('[data-parallax]');
+    window.addEventListener('scroll', () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const y = Math.min(window.scrollY * .045, 30);
+      if (portrait) portrait.style.transform = `translateY(${y}px)`;
+    }, {passive:true});
+
+    // Project case studies
+    const cases = [
+      {
+        title:'Web Supplier Sayur',
+        shot:'img/projek/web supplier sayur.webp',
+        problem:'Supplier sayur skala kecil kesulitan mengelola pesanan manual lewat chat — sering kelewat, sulit dilacak, dan pembayaran belum terverifikasi otomatis.',
+        process:'Dibangun sistem pemesanan berbasis web (PHP + MySQL), diintegrasikan dengan Telegram Bot API untuk notifikasi pesanan real-time ke admin, dan Midtrans Payment Gateway (sandbox) untuk verifikasi pembayaran otomatis. Di-deploy ke Railway.',
+        solution:'Website pemesanan sederhana yang menghubungkan pelanggan, admin, dan sistem pembayaran dalam satu alur otomatis — dari checkout sampai notifikasi diterima admin.',
+        result:'Alur pemesanan jadi tercatat rapi di database, admin dapat notifikasi instan tiap ada pesanan masuk, dan proses pembayaran tidak perlu dicek manual satu-satu lagi.',
+        stack:['PHP','MySQL','Midtrans API','Telegram Bot API','Railway'],
+        note:'Catatan: sempat live di Railway, namun masa trial gratis sudah berakhir sehingga saat ini situs tidak dapat diakses online. Source code &amp; dokumentasi tersedia atas permintaan.',
+        demo:null,
+        github:'https://github.com/IbnuMaliki/Supplier-sayur2'
+      },
+      {
+        title:'Rancangan Jaringan Kantor Pusat & Cabang',
+        shot:'img/projek/project_jaringan.png',
+        problem:'Studi kasus: sebuah perusahaan dengan Kantor Pusat dan Kantor Cabang di lokasi berbeda perlu jaringan yang mendukung 3 divisi berbeda hak akses, sekaligus konektivitas antar lokasi yang aman dan efisien.',
+        process:'Merancang pengalamatan IP (VLSM), segmentasi VLAN per divisi, konfigurasi wireless untuk pengguna mobile, routing OSPF di dalam satu Autonomous System, routing BGP antar Autonomous System untuk menghubungkan kedua lokasi, serta Access Control List untuk membatasi akses divisi tertentu.',
+        solution:'Topologi 2 lokasi dengan VLAN per divisi, routing OSPF dalam satu Autonomous System, dan BGP antar Autonomous System, dilengkapi ACL supaya divisi Administrasi hanya bisa mengakses Web-Server.',
+        result:'Seluruh jaringan berhasil diverifikasi lewat ping, traceroute, dan pengecekan route table — dinyatakan KOMPETEN pada uji sertifikasi Network Administrator Madya (BNSP).',
+        stack:['Cisco Packet Tracer','OSPF','BGP','VLAN','ACL'],
+        note:'Didokumentasikan lengkap dalam bentuk laporan konfigurasi &amp; topologi (Cisco Packet Tracer).',
+        demo:'https://drive.google.com/file/d/1_6LiavMTbHopvb79ayaCuIhJTp6ovtls/view?usp=drive_link', demoLabel:'Lihat Dokumentasi',
+        github:null
+      },
+      {
+        title:'CipherX — Cryptography Learning Suite',
+        shot:'img/projek/web kriptografi.webp',
+        problem:'Materi kriptografi klasik (Caesar, Vigenère, Columnar Transposition) sering diajarkan secara teori saja tanpa media yang membantu memahami cara kerjanya secara visual/interaktif.',
+        process:'Dibangun web app dengan backend Flask (Python) menyediakan REST API untuk proses enkripsi/dekripsi, dan frontend dengan 3 tab per algoritma: Penjelasan konsep, Cara Kerja step-by-step, dan Simulasi interaktif langsung di browser.',
+        solution:'Web app dengan 3 mode belajar per algoritma (Penjelasan, Cara Kerja, Simulasi) yang terhubung ke REST API Flask untuk proses enkripsi/dekripsi secara real-time.',
+        result:'Pengguna bisa memasukkan teks & kunci sendiri, lalu melihat proses enkripsi terjadi secara bertahap — mengubah materi abstrak jadi sesuatu yang bisa dicoba langsung.',
+        stack:['Python','Flask','REST API','JavaScript','HTML/CSS'],
+        note:'Catatan: sempat live di Railway, namun masa trial gratis sudah berakhir sehingga saat ini situs tidak dapat diakses online. Source code &amp; dokumentasi tersedia atas permintaan.',
+        demo:null,
+        github:'https://github.com/IbnuMaliki/ChiperX'
+      }
+    ];
+
+    const modal = $('#projectModal');
+    function openCase(i){
+      const c=cases[i];
+      $('#modalNum').textContent = String(i+1).padStart(2,'0') + ' / CASE STUDY';
+      $('#modalTitle').textContent=c.title;
+      $('#modalProblem').textContent=c.problem;
+      $('#modalProcess').textContent=c.process;
+      $('#modalSolution').textContent=c.solution;
+      $('#modalResult').textContent=c.result;
+      $('#modalStack').innerHTML=(c.stack||[]).map(s=>`<span>${s}</span>`).join('');
+      $('#modalNote').innerHTML=c.note || '';
+
+      const shotEl = $('#modalShot');
+      shotEl.alt = c.title;
+      if(c.shot){ shotEl.src = c.shot; } else { shotEl.removeAttribute('src'); }
+
+      const demoBtn = $('#modalDemo');
+      if(c.demo){ demoBtn.href=c.demo; demoBtn.style.display=''; demoBtn.innerHTML=(c.demoLabel||'Live Demo')+' <span class="arrow">↗</span>'; }
+      else { demoBtn.style.display='none'; }
+
+      const ghBtn = $('#modalGithub');
+      if(c.github){ ghBtn.href=c.github; ghBtn.style.display=''; }
+      else { ghBtn.style.display='none'; }
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+      $('.close').focus();
+    }
+    function closeCase(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+    }
+    $$('.project').forEach(card=>{
+      card.addEventListener('click',()=>openCase(Number(card.dataset.project)));
+      card.addEventListener('keydown',e=>{
+        if(e.key==='Enter' || e.key===' ') { e.preventDefault(); openCase(Number(card.dataset.project)); }
+      });
+    });
+    $('.close').addEventListener('click',closeCase);
+    modal.addEventListener('click',e=>{ if(e.target===modal) closeCase(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCase(); });
+
+    // Certificate image lightbox
+    const certLightbox = $('#certLightbox');
+    const certLightboxImg = $('#certLightboxImg');
+    function openCertLightbox(src, alt){
+      certLightboxImg.src = src;
+      certLightboxImg.alt = alt || 'Sertifikat';
+      certLightbox.classList.add('open');
+      certLightbox.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+      $('#certClose').focus();
+    }
+    function closeCertLightbox(){
+      certLightbox.classList.remove('open');
+      certLightbox.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+    }
+    $$('.credential-thumb').forEach(thumb=>{
+      thumb.addEventListener('click', ()=>{
+        if(thumb.classList.contains('no-img')) return; // belum ada gambar, jangan buka lightbox kosong
+        const img = thumb.querySelector('img');
+        openCertLightbox(img.src, img.alt);
+      });
+    });
+    $('#certClose').addEventListener('click', closeCertLightbox);
+    certLightbox.addEventListener('click', e=>{ if(e.target===certLightbox) closeCertLightbox(); });
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeCertLightbox(); });
+
+    // Magnetic buttons
+    $$('.magnetic').forEach(el=>{
+      el.addEventListener('pointermove',e=>{
+        const r=el.getBoundingClientRect();
+        const x=(e.clientX-r.left-r.width/2)*.13;
+        const y=(e.clientY-r.top-r.height/2)*.13;
+        el.style.transform=`translate(${x}px,${y}px)`;
+      });
+      el.addEventListener('pointerleave',()=>el.style.transform='');
+    });
+  </script>
+</body>
+</html>
